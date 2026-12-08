@@ -175,7 +175,9 @@ void AUE5_GameplaySystemsCharacter::Tick(float DeltaTime)
 	UpdateControlledRotations();
 
 	Direction = UKismetAnimationLibrary::CalculateDirection(GetVelocity(), FRotator(0.f, GetActorRotation().Yaw, 0.f));
-	UE_LOG(LogTemp, Warning, TEXT("C_Direction: %f"), Direction);
+	//UE_LOG(LogTemp, Warning, TEXT("C_Direction: %f"), Direction);
+
+	//SmoothSpeed(DeltaTime);
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -511,20 +513,27 @@ void AUE5_GameplaySystemsCharacter::Move(const FInputActionValue& Value)
 	
 }
 
-void AUE5_GameplaySystemsCharacter::SmoothSpeed()
+void AUE5_GameplaySystemsCharacter::SmoothSpeed() //float DeltaTime
 {
 	MovementSpeed();
-	float CurrentSpeed = GetVelocity().Size() + InterpSpeed;
+	float Speed = GetVelocity().Size() + InterpSpeed;
 	//UE_LOG(LogTemp, Warning, TEXT("Current Speed : %f"), CurrentSpeed);
 
-	if (CurrentSpeed <= WalkSpeed)
+	if (Speed < Idle_MoveSpeed)
 	{
-		GetCharacterMovement()->MaxWalkSpeed = CurrentSpeed;
+		CurrentSpeed = Idle_MoveSpeed;
+	}
+
+	else if (Speed > Idle_MoveSpeed && Speed <= WalkSpeed)
+	{
+		CurrentSpeed = Speed;
 	}
 	else
 	{
-		GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+		CurrentSpeed = WalkSpeed;
 	}
+	GetCharacterMovement()->MaxWalkSpeed = CurrentSpeed;
+	UE_LOG(LogTemp, Error, TEXT("Current Speed :%f"), CurrentSpeed);
 }
 
 void AUE5_GameplaySystemsCharacter::MovementSpeed()
@@ -538,7 +547,7 @@ void AUE5_GameplaySystemsCharacter::MovementSpeed()
 		if (Data != nullptr)
 		{
 			InterpSpeed = Data->InterpSpeed;
-
+			Idle_MoveSpeed = Data->Idle_MoveSpeed;
 			if (MovementVector.Y > 0.f)
 			{
 				WalkSpeed = Data->Forward_Dir;

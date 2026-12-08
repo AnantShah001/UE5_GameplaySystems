@@ -238,18 +238,25 @@ protected:
 		bool bIsWalking = false;
 
 		UPROPERTY(BlueprintReadOnly, Category = "Movement")
-		float WalkSpeed = 200.f;
+		float WalkSpeed;
 
+		UPROPERTY(BlueprintReadOnly, Category = "Movement")
+		float CurrentSpeed;
+
+		UPROPERTY()
 		FVector2D MovementVector;
 		
 	private:
 
-		void SmoothSpeed();
+		void SmoothSpeed();//float DeltaTime
 
 		void MovementSpeed();
 
 		FName MovementPosition();
+		
 		float InterpSpeed;
+
+		float Idle_MoveSpeed;
 
 		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Movement", meta = (AllowPrivateAccess = "true", RowType = "ControlSpeed"))
 		FDataTableRowHandle SpeedDataTable;

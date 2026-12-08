@@ -1752,7 +1752,7 @@ Instead of replacing the architecture, understand the interaction and modify the
 
 ---
 
-Day 58 - Fixing Mobile Touch Rotation Bug
+Day 57 - Fixing Mobile Touch Rotation Bug
 
 ## Completed
 

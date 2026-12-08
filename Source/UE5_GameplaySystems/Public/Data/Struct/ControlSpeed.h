@@ -21,4 +21,7 @@ struct UE5_GAMEPLAYSYSTEMS_API FControlSpeed : public FTableRowBase
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	float InterpSpeed = 0.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	float Idle_MoveSpeed = 0.0f;
 };
